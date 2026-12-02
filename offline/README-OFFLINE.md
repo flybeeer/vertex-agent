@@ -17,6 +17,8 @@ lives in `wheelhouse\`.
   (`pydantic_core`, `jiter`, `cffi`, `cryptography`) are cp310/win_amd64 — they
   will **not** install on 3.11/3.12 or 32-bit. Check: `python --version`.
 - Creating a venv and installing from local wheels need **no network**.
+- **No Python installed?** See `PYTHON-SETUP.md` — download it on a networked
+  machine and copy the installer across (same as the repo ZIP).
 
 ## Steps
 Put this folder next to the repo code (or inside it).
