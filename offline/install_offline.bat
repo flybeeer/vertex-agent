@@ -1,22 +1,32 @@
 @echo off
 setlocal
-REM install_offline.bat - build a venv for vertex-agent with NO network (cmd.exe).
+REM install_offline.bat - build a Python env for vertex-agent with NO network (cmd.exe).
 REM Installs every dependency from the local wheelhouse (Windows + Python 3.10).
 REM
 REM Usage (from the offline\ folder):
-REM     install_offline.bat
-REM     install_offline.bat "C:\Python310\python.exe"      (point at a specific python)
-REM     install_offline.bat "py -3.10"                     (use the py launcher)
+REM   install_offline.bat
+REM   install_offline.bat "<python.exe>"                 use a specific python 3.10
+REM   install_offline.bat "<python.exe>" "<env_dir>"     create the env at a chosen path
+REM
+REM Examples:
+REM   install_offline.bat "D:\work\DWHSTDDEV\APPS\PYTHON\envs\py310df\python.exe"
+REM   install_offline.bat "D:\work\DWHSTDDEV\APPS\PYTHON\envs\py310df\python.exe" "D:\work\DWHSTDDEV\APPS\PYTHON\envs\vertex-agent"
 
 set "HERE=%~dp0"
 set "WHEELHOUSE=%HERE%wheelhouse"
 set "REQS=%HERE%requirements-all.txt"
 
-REM python command: arg 1, else "python"
+REM arg1 = python (default "python")
 set "PYTHON=%~1"
 if "%PYTHON%"=="" set "PYTHON=python"
 
+REM arg2 = env dir (default .\venv next to this script)
+set "VENVDIR=%~2"
+if "%VENVDIR%"=="" set "VENVDIR=%HERE%venv"
+
 echo ==> vertex-agent offline install
+echo     python : %PYTHON%
+echo     env    : %VENVDIR%
 
 if not exist "%WHEELHOUSE%" (
     echo ERROR: wheelhouse folder not found next to this script.
@@ -25,8 +35,7 @@ if not exist "%WHEELHOUSE%" (
 
 %PYTHON% --version
 if errorlevel 1 (
-    echo ERROR: "%PYTHON%" not found. Try:  install_offline.bat "py -3.10"
-    echo        or pass the full path, e.g. install_offline.bat "C:\Python310\python.exe"
+    echo ERROR: "%PYTHON%" not found. Pass the full path to a Python 3.10 python.exe.
     exit /b 1
 )
 
@@ -37,15 +46,15 @@ if not "%PYVER%"=="3.10" (
     echo          pydantic-core/jiter/cffi/cryptography will NOT install on a different minor version.
 )
 
-echo ==> creating venv at %HERE%venv
-%PYTHON% -m venv "%HERE%venv"
+echo ==> creating env at %VENVDIR%
+%PYTHON% -m venv --prompt vertex-agent "%VENVDIR%"
 if errorlevel 1 ( echo ERROR: venv creation failed & exit /b 1 )
 
 echo ==> installing from local wheelhouse (no network)
-"%HERE%venv\Scripts\python.exe" -m pip install --no-index --find-links "%WHEELHOUSE%" -r "%REQS%"
+"%VENVDIR%\Scripts\python.exe" -m pip install --no-index --find-links "%WHEELHOUSE%" -r "%REQS%"
 if errorlevel 1 ( echo ERROR: pip install failed & exit /b 1 )
 
 echo.
-echo ==> done. activate with:
-echo     call activate.bat
+echo ==> done. activate it anytime with:
+echo     call "%VENVDIR%\Scripts\activate"
 endlocal

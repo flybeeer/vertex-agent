@@ -25,14 +25,14 @@ Put this folder next to the repo code (or inside it).
 
 ### cmd.exe
 ```bat
-REM 1. install (offline)
-install_offline.bat
-REM if python isn't on PATH / not 3.10:
-REM   install_offline.bat "py -3.10"
-REM   install_offline.bat "C:\Python310\python.exe"
+REM 1. install (offline). Pass your existing Python 3.10 and (optionally) where to put the env.
+install_offline.bat "D:\work\DWHSTDDEV\APPS\PYTHON\envs\py310df\python.exe"
+REM put the env next to your other envs instead:
+REM install_offline.bat "D:\...\envs\py310df\python.exe" "D:\...\envs\vertex-agent"
 
-REM 2. activate (use call so env vars stick)
-call activate.bat
+REM 2. activate it (prompt shows (vertex-agent))
+call "D:\...\envs\vertex-agent\Scripts\activate"
+REM (or if you used the default: call activate.bat )
 
 REM 3. run - proxy first (needs gcloud ADC; see proxy\WINDOWS.md), then the agent
 set "AGENT_WORKDIR=C:\path\to\project"
