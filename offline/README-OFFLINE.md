@@ -68,6 +68,19 @@ python vertex_agent.py
     -d wheelhouse
   ```
 
+## "No module named venv"
+
+Some Python builds (notably conda envs) ship without the `venv` module. Two fixes:
+
+- **Have conda?** Clone your existing env offline — cleanest, touches nothing:
+  ```bat
+  conda create --clone py310df -n vertex-agent
+  call D:\...\envs\vertex-agent\Scripts\activate
+  pip install --no-index --find-links wheelhouse -r requirements-all.txt
+  ```
+- **No conda?** `install_offline.bat` auto-falls back to **virtualenv** (its
+  wheels are bundled in `wheelhouse\`), so just re-run it — no extra steps.
+
 ## If `python --version` is NOT 3.10
 Tell me your exact version and I'll rebuild the wheelhouse for it (the pure-Python
 wheels are fine; only the 4 compiled ones are version-locked).

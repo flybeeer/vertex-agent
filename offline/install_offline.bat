@@ -48,7 +48,13 @@ if not "%PYVER%"=="3.10" (
 
 echo ==> creating env at %VENVDIR%
 %PYTHON% -m venv --prompt vertex-agent "%VENVDIR%"
-if errorlevel 1 ( echo ERROR: venv creation failed & exit /b 1 )
+if errorlevel 1 (
+    echo     venv module unavailable - falling back to virtualenv ^(offline^)...
+    %PYTHON% -m pip install --no-index --find-links "%WHEELHOUSE%" virtualenv
+    if errorlevel 1 ( echo ERROR: could not install virtualenv from wheelhouse & exit /b 1 )
+    %PYTHON% -m virtualenv --prompt vertex-agent "%VENVDIR%"
+    if errorlevel 1 ( echo ERROR: virtualenv creation failed & exit /b 1 )
+)
 
 echo ==> installing from local wheelhouse (no network)
 "%VENVDIR%\Scripts\python.exe" -m pip install --no-index --find-links "%WHEELHOUSE%" -r "%REQS%"
