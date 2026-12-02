@@ -9,8 +9,8 @@ lives in `wheelhouse\`.
 |---|---|
 | `wheelhouse\` | 29 `.whl` files — all deps + sub-deps |
 | `requirements-all.txt` | the dependency list (agent + proxy) |
-| `install_offline.ps1` | creates a venv and installs from `wheelhouse` (no net) |
-| `activate.ps1` | activates the venv + sets default env vars |
+| `install_offline.ps1` / `install_offline.bat` | creates a venv and installs from `wheelhouse` (no net) — PowerShell / cmd.exe |
+| `activate.ps1` / `activate.bat` | activates the venv + sets default env vars — PowerShell / cmd.exe |
 
 ## Prerequisite
 - **Python 3.10.x (64-bit)** on the machine. The compiled wheels
@@ -19,8 +19,25 @@ lives in `wheelhouse\`.
 - Creating a venv and installing from local wheels need **no network**.
 
 ## Steps
-Put this folder next to the repo code (or inside it), then in PowerShell:
+Put this folder next to the repo code (or inside it).
 
+### cmd.exe
+```bat
+REM 1. install (offline)
+install_offline.bat
+REM if python isn't on PATH / not 3.10:
+REM   install_offline.bat "py -3.10"
+REM   install_offline.bat "C:\Python310\python.exe"
+
+REM 2. activate (use call so env vars stick)
+call activate.bat
+
+REM 3. run - proxy first (needs gcloud ADC; see proxy\WINDOWS.md), then the agent
+set "AGENT_WORKDIR=C:\path\to\project"
+python vertex_agent.py
+```
+
+### PowerShell
 ```powershell
 # 1. install (offline)
 powershell -ExecutionPolicy Bypass -File .\install_offline.ps1
@@ -30,7 +47,7 @@ powershell -ExecutionPolicy Bypass -File .\install_offline.ps1
 # 2. activate (dot-source so it sticks)
 . .\activate.ps1
 
-# 3. run — proxy first (needs gcloud ADC; see proxy\WINDOWS.md), then the agent
+# 3. run
 $env:AGENT_WORKDIR = "C:\path\to\project"
 python vertex_agent.py
 ```
