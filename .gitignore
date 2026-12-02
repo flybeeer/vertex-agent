@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# venvs
+venv/
+.venv/
+env/
+
+# secrets / local config — never commit
+*.pem
+*.crt
+sa-key.json
+.env
+application_default_credentials.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# agent scratch
+test-proj/
